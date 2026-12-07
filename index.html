@@ -1,311 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Google tag (gtag.js) -->
+<html lang="en"><head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CN2ERQY5G5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-CN2ERQY5G5');
-</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upcarva — Know Your Habits. Change Your Body.</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <style>
-    :root { --bg:#060A12; --card:#0D1320; --border:rgba(255,255,255,0.07); --text:#EFF4FF; --muted:rgba(239,244,255,0.48); --accent:#38BDF8; --purple:#A78BFA; --orange:#FB923C; --green:#34D399; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-    .ambient { position:fixed; inset:0; pointer-events:none; z-index:0;
-      background: radial-gradient(ellipse 700px 500px at 15% 5%, rgba(56,189,248,0.07) 0%, transparent 70%), radial-gradient(ellipse 600px 500px at 85% 85%, rgba(167,139,250,0.08) 0%, transparent 70%); }
-    .container { max-width:480px; margin:0 auto; padding:0 22px 80px; position:relative; z-index:1; }
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CN2ERQY5G5')</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upcarva — Understand how you eat. Learn what to change.</title>
+<meta name="description" content="Log your meals for 14 days and get a personal report on your eating habits and what to work on first. Built for Ghanaian food.">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111118;--mut:#5f6075;--bd:#e8e6e1;--teal:#0db89a;--navy:#1a2042;--g:linear-gradient(135deg,#7c5cbf,#f97316)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:16px/1.65 'DM Sans',system-ui,sans-serif;color:var(--ink);background:#f6f7fb;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,.q{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(40px,9vw,66px);margin-bottom:16px}h2{font-size:clamp(32px,6vw,46px);margin-bottom:12px}h3{font-size:18px;margin-bottom:6px}
+p{color:var(--mut)}.lead{font-size:18px;max-width:560px}
+.eb{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.sec{padding:64px 0}.white{background:#fff}.dark{background:var(--navy);color:#fff}.dark p{color:rgba(255,255,255,.72)}
+.btn{display:inline-block;background:var(--g);color:#fff;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:14px;box-shadow:0 10px 30px rgba(124,92,191,.3)}
+.btn.s{padding:9px 16px;font-size:14px;border-radius:11px;box-shadow:none}.note{font-size:13px;margin-top:10px}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.5px;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.hero{padding:44px 0 56px}.hero .w,.split{display:grid;gap:36px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chip{font-size:13px;font-weight:500;background:#fff;border:1px solid var(--bd);border-radius:99px;padding:6px 13px}
+.ph{border:6px solid #1e1e2c;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(17,17,24,.2)}
+.duo{display:flex;justify-content:center;max-width:440px;margin:0 auto}.duo .ph{width:52%}.duo .ph+.ph{margin:48px 0 0 -8%}
+.grid{display:grid;gap:16px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:22px}
+.dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tags span{font-size:12px;background:#f2f1ee;border-radius:8px;padding:5px 9px}
+.ticks{list-style:none;margin-top:14px}.ticks li{padding:6px 0 6px 28px;position:relative}.ticks li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.rep img{border-radius:12px;cursor:zoom-in;background:#fff}
+.zoom{position:fixed!important;inset:0;width:100%!important;height:100%!important;object-fit:contain;background:rgba(17,17,24,.96)!important;border-radius:0!important;cursor:zoom-out!important;z-index:100;padding:12px}
+.price{font:46px/1 'Instrument Serif',serif;margin:6px 0 10px}.price small{font:15px 'DM Sans',sans-serif;color:var(--mut)}
+.pro{border:2px solid var(--teal)}
+details{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-top:10px}summary{font-weight:700;cursor:pointer}details p{margin-top:8px}
+audio{width:100%;margin-top:14px}.wa{max-width:300px;margin:0 auto;border-radius:20px}.q{font-size:clamp(28px,5vw,40px)}
+.cta{text-align:center}.cta p{max-width:480px;margin:0 auto 22px}
+footer{padding:28px 0 40px;font-size:12px;text-align:center;color:var(--mut)}
+@media(min-width:820px){.hero .w{grid-template-columns:1.1fr .9fr}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr 1fr;gap:56px}.sec{padding:88px 0}}
+</style></head><body>
+<nav><div class="w"><a class="logo" href="#">upcarva</a><a class="btn s" href="https://forms.gle/BUks7uT9CAfYmNVa8" target="_blank" rel="noopener">Apply</a></div></nav>
 
-    /* HERO */
-    .hero { text-align:center; padding:52px 0 44px; }
-    .logo-wrap { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:24px; }
-    .logo-icon { width:72px; filter:drop-shadow(0 0 20px rgba(167,139,250,0.45)); }
-    .logo-wordmark { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:0.04em; color:rgba(239,244,255,0.72); text-transform:lowercase; }
-    .live-badge { display:inline-flex; align-items:center; gap:7px; background:rgba(52,211,153,0.08); border:1px solid rgba(52,211,153,0.22); color:var(--green); font-size:0.7rem; font-weight:500; letter-spacing:0.09em; text-transform:uppercase; padding:5px 13px; border-radius:20px; margin-bottom:26px; }
-    .live-badge .dot { width:6px; height:6px; background:var(--green); border-radius:50%; animation:blink 2s ease infinite; }
-    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.6)} }
-    .hero h1 { font-family:'Syne',sans-serif; font-size:2.5rem; font-weight:800; line-height:1.08; letter-spacing:-0.03em; margin-bottom:18px; }
-    .hero h1 em { display:block; font-style:italic; font-family:'DM Sans',sans-serif; font-weight:300; font-size:2.1rem;
-      background:linear-gradient(100deg, var(--accent) 0%, var(--purple) 60%, var(--orange) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .hero .sub { color:var(--muted); font-size:1rem; line-height:1.7; max-width:340px; margin:0 auto 24px; }
-    .hero-facts { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
-    .fact { font-size:0.74rem; color:var(--text); background:var(--card); border:1px solid var(--border); padding:6px 12px; border-radius:20px; }
-    .fact b { color:var(--accent); font-weight:600; }
-    .cta-btn { display:block; padding:16px 24px; border-radius:14px; background:linear-gradient(110deg,#0EA5E9 0%,#7C3AED 50%,#EA580C 100%); background-size:200%; color:white; font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; letter-spacing:0.01em; text-decoration:none; text-align:center; box-shadow:0 8px 32px rgba(124,58,237,0.28); animation:gradshift 5s ease infinite alternate; transition:transform 0.15s, box-shadow 0.15s; }
-    @keyframes gradshift { from{background-position:0%} to{background-position:100%} }
-    .cta-btn:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(124,58,237,0.42); }
-    .cta-btn:active { transform:scale(0.98); }
-    .cta-sub { font-size:0.74rem; color:var(--muted); text-align:center; margin-top:9px; line-height:1.6; }
-
-    /* SECTIONS */
-    .section { margin-top:56px; }
-    .section-label { font-size:0.67rem; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
-    .section-label span { color:var(--accent); margin-right:5px; }
-    .section-head { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; line-height:1.15; margin-bottom:12px; }
-
-    /* PHONE */
-    .phone-frame { position:relative; background:#0a0a0a; border-radius:38px; border:7px solid #1A2235; box-shadow:0 0 0 1px rgba(255,255,255,0.05), 0 32px 64px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.07); overflow:hidden; max-width:260px; margin:0 auto; }
-    .phone-notch { position:absolute; top:8px; left:50%; transform:translateX(-50%); width:80px; height:20px; background:#0a0a0a; border-radius:0 0 12px 12px; z-index:10; }
-    .phone-frame img { width:100%; display:block; }
-    .phone-frame::after { content:''; position:absolute; bottom:0; left:0; right:0; height:70px; background:linear-gradient(to bottom, transparent, #0a0a0a); }
-    .screenshot-caption { text-align:center; margin-top:16px; font-size:0.8rem; color:var(--muted); font-style:italic; }
-    .screenshot-caption strong { color:var(--text); font-style:normal; }
-
-    /* VOICE CARD */
-    .voice-card-wrap { position:relative; margin-top:44px; }
-    .kwaw-photo-wrap { position:absolute; top:-44px; left:20px; z-index:10; }
-    .kwaw-photo { width:88px; height:88px; border-radius:50%; object-fit:cover; object-position:center 10%; border:3px solid var(--card); outline:2px solid rgba(56,189,248,0.4); box-shadow:0 8px 24px rgba(0,0,0,0.5), 0 0 0 4px rgba(56,189,248,0.08); display:block; }
-    .voice-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:52px 20px 20px; position:relative; overflow:visible; }
-    .voice-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; border-radius:20px 20px 0 0; background:linear-gradient(90deg, var(--accent), var(--purple), var(--orange)); }
-    .voice-person-inline { display:flex; align-items:baseline; gap:8px; margin-bottom:14px; }
-    .voice-meta-name { font-weight:600; font-size:1rem; }
-    .voice-meta-sub { font-size:0.73rem; color:var(--muted); line-height:1.5; }
-    .voice-quote { background:rgba(56,189,248,0.06); border-left:2px solid var(--accent); border-radius:0 10px 10px 0; padding:11px 14px; margin-bottom:14px; font-size:0.88rem; font-style:italic; line-height:1.65; color:var(--text); }
-    .voice-note-label { font-size:0.72rem; color:var(--muted); margin-bottom:10px; line-height:1.6; }
-    .voice-note-label strong { color:var(--accent); }
-    audio { width:100%; border-radius:10px; accent-color:var(--accent); }
-
-    /* PHASES */
-    .phases { display:flex; flex-direction:column; gap:10px; }
-    .phase-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start; transition:border-color 0.2s; }
-    .phase-card:hover { border-color:rgba(255,255,255,0.13); }
-    .phase-num { font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; line-height:1; flex-shrink:0; width:30px; }
-    .p1 .phase-num { color:var(--accent); } .p2 .phase-num { color:var(--purple); } .p3 .phase-num { color:var(--orange); }
-    .phase-card.p1 { border-color:rgba(56,189,248,0.3); }
-    .phase-tag { display:inline-block; font-size:0.62rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); background:rgba(56,189,248,0.1); padding:3px 8px; border-radius:10px; margin-bottom:6px; }
-    .phase-title { font-weight:600; font-size:0.95rem; margin-bottom:4px; }
-    .phase-desc { font-size:0.82rem; color:var(--muted); line-height:1.6; }
-
-    /* DIFF */
-    .diff-grid { display:flex; flex-direction:column; gap:10px; }
-    .diff-item { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; }
-    .diff-icon { font-size:1.2rem; flex-shrink:0; margin-top:2px; }
-    .diff-body { font-size:0.87rem; color:var(--muted); line-height:1.65; }
-    .diff-body strong { color:var(--text); display:block; margin-bottom:3px; font-size:0.92rem; }
-
-    /* PRICING + SELECTION */
-    .price-grid { display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
-    .price-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
-    .price-card.first { border-color:rgba(56,189,248,0.3); }
-    .price-name { font-size:0.7rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-    .price-amt { font-family:'Syne',sans-serif; font-weight:800; font-size:1.9rem; line-height:1; }
-    .price-card.first .price-amt { color:var(--accent); }
-    .price-card:not(.first) .price-amt { color:var(--purple); }
-    .price-amt small { font-family:'DM Sans',sans-serif; font-weight:400; font-size:0.85rem; color:var(--muted); margin-left:4px; }
-    .price-note { font-size:0.82rem; color:var(--muted); line-height:1.6; margin-top:10px; }
-    .steps { display:flex; flex-direction:column; gap:10px; }
-    .step { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
-    .step-n { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; color:var(--accent); flex-shrink:0; width:22px; }
-    .step-body { font-size:0.85rem; color:var(--muted); line-height:1.6; }
-    .step-body strong { color:var(--text); display:block; font-size:0.92rem; margin-bottom:2px; }
-    .notice { margin-top:14px; font-size:0.8rem; line-height:1.65; color:var(--text); background:rgba(251,146,60,0.07); border:1px solid rgba(251,146,60,0.22); border-radius:12px; padding:12px 14px; }
-
-    /* FINAL CTA */
-    .final-cta { margin-top:56px; text-align:center; }
-    .final-cta h2 { font-family:'Syne',sans-serif; font-size:1.75rem; font-weight:800; margin-bottom:12px; line-height:1.18; }
-    .final-cta p { color:var(--muted); font-size:0.9rem; line-height:1.7; margin-bottom:22px; }
-    .footer { text-align:center; margin-top:44px; font-size:0.72rem; color:var(--muted); border-top:1px solid var(--border); padding-top:24px; }
-
-    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-    .hero > * { animation:fadeUp 0.55s ease both; }
-    .hero > *:nth-child(1){animation-delay:.05s} .hero > *:nth-child(2){animation-delay:.12s} .hero > *:nth-child(3){animation-delay:.2s}
-    .hero > *:nth-child(4){animation-delay:.28s} .hero > *:nth-child(5){animation-delay:.36s} .hero > *:nth-child(6){animation-delay:.44s} .hero > *:nth-child(7){animation-delay:.5s}
-  </style>
-</head>
-<body>
-<div class="ambient"></div>
-<div class="container">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="live-badge"><span class="dot"></span>Beta 3 Pending · Register Interest</div>
-    <div class="logo-wrap">
-      <img src="assets/logo.png" class="logo-icon" alt="Upcarva">
-      <span class="logo-wordmark">upcarva</span>
-    </div>
-    <h1>"Damn.<em>I'm flabbergasted."</em></h1>
-    <p class="sub">That's what happens when you finally see your own habits clearly — for the first time.</p>
-    <div class="hero-facts">
-      <span class="fact"><b>Phase 1</b> · 14 days</span>
-      <span class="fact"><b>20–30</b> people selected</span>
-      <span class="fact">Free to register</span>
-    </div>
-    <!-- <a class="cta-btn" data-apply href="https://forms.gle/BUks7uT9CAfYmNVa8" target="_blank" rel="noopener">
-      Register Your Interest →
-    </a> -->
-    <a
-  class="cta-btn"
-  href="https://forms.gle/BUks7uT9CAfYmNVa8"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Register Your Interest →
-</a>
-    <p class="cta-sub">Registering interest doesn't guarantee a place · Payment (300cedis) is only discussed after acceptance and induction</p>
-  </div>
-
-  <!-- WHAT -->
-  <div class="section">
-    <div class="section-label"><span>01</span>What is this</div>
-    <div class="section-head">Not a diet plan.<br>A mirror.</div>
-    <p style="color:var(--muted);font-size:0.9rem;line-height:1.75;margin-top:10px;">
-      Upcarva observes how you <em>actually</em> eat — not how you think you eat.
-      Over 14 days you log your meals, and we build a full picture of your real habits,
-      your triggers, your blind spots. Then we show you exactly what to change and why.
-      No generic meal plans. No calorie obsession. Precision built around you.
-    </p>
-  </div>
-
-  <!-- THE MOMENT -->
-  <div class="section">
-    <div class="section-label"><span>02</span>Real reaction · unfiltered</div>
-    <div class="section-head">"Oh yeah.<br>A lot."</div>
-    <p style="color:var(--muted);font-size:0.9rem;line-height:1.65;margin-bottom:22px;">
-      Kwaw got his Phase 1 report on a Sunday evening.<br>These were his next four messages.
-    </p>
-
-    <div class="phone-frame">
-      <div class="phone-notch"></div>
-      <img src="assets/text.png" alt="whatsapp testimonial">
-    </div>
-    <p class="screenshot-caption">
-      <strong>Kwaw, 30</strong> · reacting to his Phase 1 report in real time.
-    </p>
-
-    <div class="voice-card-wrap">
-      <div class="kwaw-photo-wrap">
-        <img src="assets/kwaw.jpg" class="kwaw-photo" alt="kwaw">
-      </div>
-      <div class="voice-card">
-        <div class="voice-person-inline">
-          <div class="voice-meta-name">Kwaw</div>
-          <div class="voice-meta-sub">· Cohort 1 · voice note · Twi + English · unedited</div>
-        </div>
-        <div class="voice-quote">
-          "Other apps give you generic results… but this process — this actually understands me."
-        </div>
-        <p class="voice-note-label">
-          <strong>We didn't translate this.</strong> It's in Twi mixed with English, exactly as sent.
-          The feeling comes through regardless. Press play.
-        </p>
-        <audio controls preload="none">
-          <source src="assets/kwaw.m4a">
-        </audio>
-      </div>
-    </div>
-  </div>
-
-  <!-- HOW IT WORKS -->
-  <div class="section">
-    <div class="section-label"><span>03</span>How it works</div>
-    <div class="section-head" style="margin-bottom:16px;">Three phases.<br>One direction.</div>
-    <div class="phases">
-      <div class="phase-card p1">
-        <div class="phase-num">1</div>
-        <div>
-          <span class="phase-tag">This is the Beta 3 · 14 days</span>
-          <div class="phase-title">Know your habits</div>
-          <div class="phase-desc">Log what you eat, when, and why. No judgment. You get a full personal report — body composition estimate, macro analysis, behaviour patterns, and exactly what to fix first. Phase 1 is about understanding your habits, not restricting food.</div>
-        </div>
-      </div>
-      <div class="phase-card p2">
-        <div class="phase-num">2</div>
-        <div>
-          <div class="phase-title">Fix the patterns</div>
-          <div class="phase-desc">Three personalised experiments based on your data. You try them, keep logging, and we find what actually fits your life. No meal plan you'll abandon in a week.</div>
-        </div>
-      </div>
-      <div class="phase-card p3">
-        <div class="phase-num">3</div>
-        <div>
-          <div class="phase-title">Make it permanent</div>
-          <div class="phase-desc">Once your habits are stable, we introduce precision — calories, macros, gym programming. By this point it doesn't feel like a diet. It feels like you.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- WHY DIFFERENT -->
-  <div class="section">
-    <div class="section-label"><span>04</span>Why it's different</div>
-    <div class="diff-grid">
-      <div class="diff-item">
-        <div class="diff-icon">📊</div>
-        <div class="diff-body"><strong>Built from your actual data</strong>Not a template. Every observation and recommendation is drawn from what you specifically logged over 14 days.</div>
-      </div>
-      <div class="diff-item">
-        <div class="diff-icon">🇬🇭</div>
-        <div class="diff-body"><strong>Built for how we actually eat</strong>Waakye. Jollof. Banku. Fufu. Tom brown. We know Ghanaian food and build plans around it — not chicken breast and broccoli.</div>
-      </div>
-      <div class="diff-item">
-        <div class="diff-icon">🧠</div>
-        <div class="diff-body"><strong>Behaviour-first, not calorie-first</strong>Calorie counting fails most people because it treats symptoms, not causes. We find the habits driving the problem.</div>
-      </div>
-      <div class="diff-item">
-        <div class="diff-icon">🎯</div>
-        <div class="diff-body"><strong>80% is enough</strong>You don't need to be perfect. You need to be consistent. The system is designed around sustainable change — not punishment when you slip.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PRICING + SELECTION -->
-  <div class="section">
-    <div class="section-label"><span>05</span>Pricing &amp; selection</div>
-    <div class="section-head" style="margin-bottom:16px;">Free to register.<br>Pay only if accepted.</div>
-    <div class="price-grid">
-      <div class="price-card first">
-        <div class="price-name">Phase 1 · 14-day beta</div>
-        <div class="price-amt">GHS 300<small>one-time</small></div>
-        <p class="price-note">Covers the 14-day experience and your personal report. Discussed only after you are accepted and inducted.</p>
-      </div>
-      <div class="price-card">
-        <div class="price-name">Phase 2 onward</div>
-        <div class="price-amt">GHS 99<small>/ month</small></div>
-        <p class="price-note">For those who continue after Phase 1. Not included in the GHS 300.</p>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-n">1</div><div class="step-body"><strong>Register your interest</strong>Fill in the short form. It's free and no payment is taken.</div></div>
-      <div class="step"><div class="step-n">2</div><div class="step-body"><strong>We review</strong>Only 20–30 people will be selected for Beta 3. This is due to current capacity. To ensure quality and more intimate interaction, we have a limited number of spots available. Being ready isn't a guarantee of a place.</div></div>
-      <div class="step"><div class="step-n">3</div><div class="step-body"><strong>Accepted &amp; inducted</strong>Selected people are walked through how it works first.</div></div>
-      <div class="step"><div class="step-n">4</div><div class="step-body"><strong>Payment, then begin</strong>Payment is discussed after acceptance and induction. Then your 14 days start.</div></div>
-    </div>
-    <p class="notice">Beta 3 is a limited, selective beta. Upcarva doesn't promise weight loss. Phase 1 is about understanding your eating habits.</p>
-  </div>
-
-  <!-- FINAL CTA -->
-  <div class="final-cta">
-    <h2>Ready to see<br>your habits clearly?</h2>
-    <p>Beta 3 is pending. Only 20–30 people will be selected.<br>Register your interest. It's free, and payment is only discussed after acceptance and induction.</p>
-    <a
-  class="cta-btn"
-  href="https://forms.gle/BUks7uT9CAfYmNVa8"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Register Your Interest →
-</a>
-    <p class="cta-sub" style="margin-top:10px;">People have already completed Phase 1 and have paid to progress to Phase 2.</p>
-  </div>
-
-  <div class="footer">Upcarva © 2026 &nbsp;·&nbsp; Ghana &nbsp;·&nbsp; upcarva.com</div>
-
+<header class="hero"><div class="w"><div>
+<p class="eb">14-day food diary + personal report</p>
+<h1>Understand how you eat. Learn what to change.</h1>
+<p class="lead">Log your meals for 14 days. We read every entry and send you a personal report: what your habits really look like, what’s getting in your way, and what to work on first.</p>
+<div class="chips"><span class="chip">📅 14 days</span><span class="chip">🇬🇭 Built for waakye, banku, jollof &amp; fufu</span><span class="chip">GHS 300 · one-time</span></div>
+<a class="btn" href="https://forms.gle/BUks7uT9CAfYmNVa8" target="_blank" rel="noopener">Apply for a spot</a>
+<p class="note">Only 20–30 people per round. You pay nothing unless you’re accepted.</p>
 </div>
+<div class="duo"><div class="ph"><img src="assets/phase1homescreen.jpeg" alt="Upcarva home screen showing a day streak"></div><div class="ph"><img src="assets/meallogging.jpeg" alt="Logging a meal: kenkey with fish and okro"></div></div>
+</div></header>
 
-<script>
-  // Paste your Google Form link between the quotes. Until then the buttons do nothing.
-  const FORM_URL = '';
-  document.querySelectorAll('[data-apply]').forEach(function (a) {
-    if (FORM_URL) { a.href = FORM_URL; }
-    else { a.addEventListener('click', function (e) { e.preventDefault(); }); }
-  });
-</script>
-</body>
-</html>
+<section class="sec white"><div class="w">
+<p class="eb">How it works</p><h2>Three steps. Nothing to figure out.</h2>
+<div class="grid c3">
+<div class="card"><div class="num">1</div><h3>You log your meals</h3><p>For 14 days, note what you ate, when, how hungry you were and what made you eat. About a minute per meal. Write it your way: “rice and chicken, medium plate” is perfect.</p><div class="tags"><span>What you ate</span><span>When</span><span>How hungry</span><span>What triggered it</span></div></div>
+<div class="card"><div class="num">2</div><h3>We find your patterns</h3><p>We read every entry and look for what you can’t see yourself.</p><div class="tags"><span>Late meals</span><span>Skipped meals</span><span>Carbs stacking up</span><span>Low protein</span><span>No water</span></div></div>
+<div class="card"><div class="num">3</div><h3>You get your report</h3><p>After your 14 days, your personal report appears in the app: your habits, your numbers, and three experiments chosen for you.</p></div>
+</div></div></section>
+
+<section class="sec dark"><div class="w">
+<p class="eb">What you get for GHS 300</p><h2>A report written about you. Not a template.</h2>
+<p class="lead">These are real pages from a past participant’s report (name removed). Tap a page to enlarge.</p>
+<div class="rep"><img class="z" src="assets/report1.jpeg" alt="Report page: 6 patterns found in 14 days"><img class="z" src="assets/report2.jpeg" alt="Report page: what you’re actually eating vs what you need"></div>
+<ul class="ticks"><li>Where you stand: body-fat and lean-mass estimate</li><li>Four scores: logging, detail, meal timing, nutrition balance</li><li>What you eat now vs what your body needs</li><li>6 patterns found in your own logs</li><li>3 personal experiments to try next</li><li>What to log next time for an even sharper report</li></ul>
+</div></section>
+
+<section class="sec"><div class="w split">
+<div style="max-width:300px;margin:0 auto"><div class="ph"><img src="assets/movesphase2.png" alt="Phase 2 home screen with today’s Move: start your meal with proteins"></div></div>
+<div><p class="eb">After your report · optional</p><h2>One small Move a day.</h2>
+<p class="lead">If you want help acting on your report, Phase 2 gives you a single, easy action each day.</p>
+<ul class="ticks"><li>See today’s Move, like “Start your meal with proteins”</li><li>Tap “I got this!”, or Swap for a different one</li><li>Next day, tell us: did it, partly, or not today</li><li>No guilt. Showing up is what counts.</li></ul></div>
+</div></section>
+
+<section class="sec white"><div class="w">
+<p class="eb">Pricing</p><h2>Simple. Two prices.</h2>
+<div class="grid c2">
+<div class="card pro"><h3>Phase 1 · 14-day programme</h3><div class="price">GHS 300 <small>one-time</small></div><p>Your 14 days of logging and your personal report. This is where everyone starts.</p></div>
+<div class="card"><h3>Phase 2 · Moves</h3><div class="price">GHS 99 <small>/ month</small></div><p>Optional, only if you want to continue: a daily Move, next-day check-ins, weekly progress notes and a Day 30 update. Cancel anytime.</p></div>
+</div>
+<p class="note">Upcarva doesn’t promise weight loss. Phase 1 shows you what to change, and you decide what to do with it.</p>
+</div></section>
+
+<section class="sec"><div class="w">
+<p class="eb">How to join</p><h2>Four steps.</h2>
+<div class="grid c4">
+<div class="card"><div class="num">1</div><h3>Apply</h3><p>Fill the short form.</p></div>
+<div class="card"><div class="num">2</div><h3>We review</h3><p>Spots are limited so everyone gets real attention.</p></div>
+<div class="card"><div class="num">3</div><h3>Induction + payment</h3><p>If accepted, we show you how it works first. Then you pay GHS 300.</p></div>
+<div class="card"><div class="num">4</div><h3>Start logging</h3><p>Your 14 days begin.</p></div>
+</div></div></section>
+
+<section class="sec dark"><div class="w split">
+<div><p class="eb">From our first group</p>
+<p class="q">“Other apps give you generic results… but this process — this actually understands me.”</p>
+<p style="margin-top:14px"><b style="color:#fff">Kwaw, 30</b> · reacting to his report. His voice note is Twi mixed with English, unedited. Press play.</p>
+<audio controls preload="none"><source src="assets/kwaw.m4a"></audio>
+<p class="note">People from that first group have since paid to continue to Phase 2.</p></div>
+<img class="wa" src="assets/text.png" alt="Kwaw’s WhatsApp messages after reading his report" onerror="this.remove()">
+</div></section>
+
+<section class="sec"><div class="w" style="max-width:720px">
+<p class="eb">Questions</p><h2>Still unsure? Start here.</h2>
+<details><summary>Is this a diet or meal plan?</summary><p>No. For the 14 days you change nothing: eat normally and log honestly. The report then shows what’s worth changing.</p></details>
+<details><summary>Do I have to count calories?</summary><p>No. Describe meals in your own words. A rough amount (“half plate of rice”) makes your report sharper.</p></details>
+<details><summary>Do I need to download an app?</summary><p>No. It opens in your phone’s browser.</p></details>
+<details><summary>What if I miss a day?</summary><p>It’s not a failure. We track, we don’t judge. The more days you log, the more accurate your report.</p></details>
+<details><summary>Will I lose weight?</summary><p>We don’t promise that. Phase 1 is about understanding your habits. Phase 2 helps you act on what you learn.</p></details>
+<details><summary>Why do I pay only after being accepted?</summary><p>Spots are limited. We confirm there’s room and walk you through how it works before taking any payment.</p></details>
+</div></section>
+
+<section class="sec white cta"><div class="w"><h2>Ready to see your habits clearly?</h2><p> Only 20–30 people are selected for each round.</p><a class="btn" href="https://forms.gle/BUks7uT9CAfYmNVa8" target="_blank" rel="noopener">Apply for a spot</a></div></section>
+<footer><div class="w">Upcarva is a nutrition coaching and behaviour-change programme, not a medical service. Reports are estimates based on what you log. If you have a medical condition, speak to a healthcare professional before changing your diet.<br>© 2026 Upcarva · Ghana · upcarva.com</div></footer>
+<script>document.querySelectorAll('.z').forEach(i=>i.onclick=()=>i.classList.toggle('zoom'))</script>
+</body></html>
